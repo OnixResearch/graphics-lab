@@ -5,6 +5,7 @@
 - [x] Prove the oracle detects intentionally incomplete damage.
 - [x] Exercise the CLI, validate its report and retain PPM outputs.
 - [x] Verify fresh-directory and input validation failures.
-- [ ] Run the pinned Nix package/checks in CI and retain exact-commit evidence.
+- [x] Run the pinned Nix package/checks in CI and retain exact-commit evidence.
 
-Mark tasks complete only after the corresponding implementation or run is verified.
+Verified bootstrap run: [retained evidence](../../../evidence/cpu-damage-v1/README.md).
+Browser implementation and measurement tasks remain in their separate proposal.

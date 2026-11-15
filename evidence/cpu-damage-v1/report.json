@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "protocol_id": "cpu-damage-v1",
+  "status": "passed",
+  "workload": "synthetic_cpu_correctness",
+  "renderer": {"name":"integer_rgba_reference","status":"cpu_only","gpu_executed":false,"performance_measured":false},
+  "source_revision": "f830a6dd3b837cfb56a671d3c1bc84c1e2f44fbd",
+  "revision_provenance": "caller_supplied_unverified",
+  "fixture_id": "clipped-overlap-move-recolor-v1",
+  "config": {"width":48,"height":32,"background_rgba":[17, 23, 31, 255],"bounds":"half_open","color_space":"byte_channels_no_linearization","alpha":"straight_source_over_integer_nearest_ties_up"},
+  "before_rectangles_draw_order": [{"x":-4,"y":3,"width":24,"height":16,"rgba":[220, 40, 32, 192]},{"x":5,"y":7,"width":15,"height":13,"rgba":[40, 190, 240, 128]},{"x":13,"y":5,"width":13,"height":21,"rgba":[250, 220, 65, 96]}],
+  "after_rectangles_draw_order": [{"x":-4,"y":3,"width":24,"height":16,"rgba":[220, 40, 32, 192]},{"x":19,"y":11,"width":17,"height":15,"rgba":[70, 230, 90, 160]},{"x":13,"y":5,"width":13,"height":21,"rgba":[250, 220, 65, 96]}],
+  "changed_rectangle_index": 1,
+  "damage_bounds": [5,7,36,26],
+  "compared_pixels": 1536,
+  "damage_pixels": 589,
+  "full_vs_damage": {"equal":true,"mismatched_pixels":0,"first_mismatch":null},
+  "negative_control": {"fault":"omit_old_bounds","expected":"mismatch","comparison":{"equal":false,"mismatched_pixels":186,"first_mismatch":{"x":5,"y":7,"expected":[170, 36, 32, 255],"actual":[105, 113, 136, 255]}}},
+  "captures": ["before.ppm","after-full.ppm","after-damage.ppm","negative-incomplete.ppm","negative-mismatch-mask.ppm"]
+}

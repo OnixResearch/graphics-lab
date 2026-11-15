@@ -53,6 +53,11 @@ CLI from the checked-out revision, and retains the run with source, executable
 and input hashes. The flake declares Linux and macOS on x86_64 and aarch64; CI
 executes Linux x86_64 only.
 
+The [bootstrap evidence](evidence/cpu-damage-v1/README.md) retains the verified
+initial run: 1,536 compared pixels, zero full/damage mismatches and 186 expected
+negative-control mismatches. The complete CI archive is committed alongside its
+report and hashes.
+
 ## Ownership
 
 | Repository | Owns |
@@ -69,6 +74,12 @@ the [Rats comparison gallery](https://github.com/brittonr/rats/issues/14) or
 [Kiln preview comparison](https://github.com/OnixResearch/kiln/issues/65).
 
 ## Start here
+
+The initial browser research queue is:
+
+1. [Bounded runner and plain-DOM baseline](https://github.com/OnixResearch/graphics-lab/issues/1)
+2. [gpucanvas correctness and freshness qualification](https://github.com/OnixResearch/graphics-lab/issues/2)
+3. [Matched trials and adoption report](https://github.com/OnixResearch/graphics-lab/issues/3)
 
 - [Architecture and boundaries](docs/architecture.md)
 - [Experiment and evidence protocol](docs/experiment-protocol.md)
