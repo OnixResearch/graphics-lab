@@ -1,0 +1,12 @@
+[package]
+name = "graphics-lab"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85.1"
+publish = false
+description = "Bounded graphics experiments and reproducible correctness evidence"
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true

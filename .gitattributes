@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.ppm binary
+*.png binary
+*.jpg binary

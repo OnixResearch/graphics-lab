@@ -1,0 +1,48 @@
+name: Check graphics lab
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+      - name: Check pinned package, tests, formatting and lints
+        run: nix flake check --no-update-lock-file --print-build-logs
+      - name: Build the reference CLI
+        run: nix build --no-update-lock-file --print-build-logs
+      - name: Run the CPU pixel oracle
+        run: |
+          test -z "$(git status --porcelain --untracked-files=normal)"
+          result/bin/graphics-lab reference \
+            --output "$RUNNER_TEMP/graphics-lab-reference" \
+            --source-revision "$(git rev-parse HEAD)"
+          mkdir "$RUNNER_TEMP/graphics-lab-provenance"
+          git rev-parse HEAD > "$RUNNER_TEMP/graphics-lab-provenance/source-revision.txt"
+          sha256sum Cargo.lock flake.lock rust-toolchain.toml result/bin/graphics-lab \
+            > "$RUNNER_TEMP/graphics-lab-provenance/input-and-executable-sha256.txt"
+          nix --version > "$RUNNER_TEMP/graphics-lab-provenance/nix-version.txt"
+          uname -sm > "$RUNNER_TEMP/graphics-lab-provenance/runner-platform.txt"
+      - name: Retain correctness evidence and provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: graphics-lab-reference-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/graphics-lab-reference/
+            ${{ runner.temp }}/graphics-lab-provenance/
+          if-no-files-found: warn
+          retention-days: 14

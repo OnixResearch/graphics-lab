@@ -1,0 +1,7 @@
+/target/
+/runs/
+/result
+/result-*
+/.direnv/
+/.env
+/.env.local
