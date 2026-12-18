@@ -67,7 +67,7 @@ report and hashes.
 | [Kiln](https://github.com/OnixResearch/kiln) | Exact build/artifact identity, preview admission/lifecycle and code review |
 | [Systems Lab](https://github.com/OnixResearch/systems-lab) | Cross-system composition, shared-resource contention, recovery and accounting |
 | Inference Lab | Model loading, serving and inference backend evaluation |
-| [Compiler Lab](https://github.com/brittonr/compiler-lab) | Compiler transformations and compiler correctness experiments |
+| [Compiler Lab](https://github.com/OnixResearch/compiler-lab) | Compiler transformations and compiler correctness experiments |
 
 The lab's renderer research is optional evidence for consumers. It does not gate
 the [Rats comparison gallery](https://github.com/brittonr/rats/issues/14) or
@@ -90,3 +90,7 @@ The initial browser research queue is:
 
 Generated runs belong in ignored `runs/`; compact reviewed records belong in
 `evidence/`. New experiments use the [OpenSpec change structure](openspec/README.md).
+
+## License
+
+Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.

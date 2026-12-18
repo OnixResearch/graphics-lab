@@ -36,7 +36,7 @@ The seed is neither a GPU implementation nor a performance benchmark.
 | [Kiln](https://github.com/OnixResearch/kiln) | Candidate/build identity, preview admission and lifecycle, review and acceptance |
 | [Inference Lab](https://github.com/OnixResearch/inference-lab) | Model loading, serving and inference backend measurements |
 | [Systems Lab](https://github.com/OnixResearch/systems-lab) | Cross-system composition, admission, contention, recovery and accounting |
-| [Compiler Lab](https://github.com/brittonr/compiler-lab) | Compiler transformations and correctness when compilation itself is the subject |
+| [Compiler Lab](https://github.com/OnixResearch/compiler-lab) | Compiler transformations and correctness when compilation itself is the subject |
 
 Graphics Lab may consume a pinned, exported Rats fixture without importing Rats'
 application authority or requiring its private checkout for ordinary lab builds.
